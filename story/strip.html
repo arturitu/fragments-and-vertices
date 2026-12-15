@@ -1,0 +1,5 @@
+<!doctype html><meta charset=utf-8><title>wait</title><style>body{margin:0;background:#222}canvas{width:100%;display:block}</style><script type=module>
+// ?v=story|ink|real&t=0,1.5,...&c=8&w=360 : frames of the film side by side, on one canvas that tools/still.mjs can take directly
+const q=new URLSearchParams(location.search),c=+(q.get('c')||8),w=+(q.get('w')||360),T=q.get('t').split(',').map(Number),h=Math.round(w*16/9),k=Math.min(1,1500/(c*w)),s=document.createElement('canvas');s.width=Math.round(c*w*k);s.height=Math.round(Math.ceil(T.length/c)*h*k);document.body.append(s);
+try{const {film}=await import(`../${q.get('v')||'story'}/film.js`);const g=document.createElement('canvas');g.width=w;g.height=h;const F=await film(g),x=s.getContext('2d');x.fillStyle='#222';x.fillRect(0,0,9999,9999);T.forEach((t,i)=>{F.draw(t);x.drawImage(g,(i%c)*w*k+2,Math.floor(i/c)*h*k+2,w*k-4,h*k-4);});
+globalThis.SHEET=()=>s.toDataURL('image/jpeg',.9).split(',')[1];const e=F.gl.getError();document.title=e?'ERR GL '+e:'ok';}catch(e){document.title='ERR '+e.message+' '+(e.stack||'').slice(0,300);}</script>

@@ -1,0 +1,10 @@
+{
+  "name": "fragments-and-vertices",
+  "description": "A one-minute film without words, drawn live in WebGL 2",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "sound": "node tools/sound.mjs"
+  }
+}
