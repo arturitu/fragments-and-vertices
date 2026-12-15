@@ -1,4 +1,4 @@
-// Bakes the three people of the photographic version out of MakeHuman's CC0 data.
+// Bakes the three people of Slop out of MakeHuman's CC0 data.
 // node tools/bake-people.mjs <makehuman/data> <system assets> <texture folder>   -> real/assets/*.bin, *.json, *.jpg
 import {readFileSync as rd,writeFileSync as wr} from 'node:fs';import {execFileSync as ex} from 'node:child_process';
 const [D,S,PH]=process.argv.slice(2),OUT=new URL('../real/assets/',import.meta.url).pathname;

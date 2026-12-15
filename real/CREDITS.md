@@ -1,4 +1,4 @@
-# Credits, photographic version
+# Credits, Slop
 
 Everything in `assets/` is CC0 and was prepared by `tools/bake-people.mjs`.
 

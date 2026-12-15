@@ -36,7 +36,7 @@ In between, every shot of her avoids showing what she has on, without seeming to
 ## Editing and movement
 
 - **Jump cuts:** one or two seconds are missing from a take. The framing stays and the action jumps. This happens in shots 1, 3, 4, 5 and 8.
-- **Movement:** the camera is handheld, at 24 frames per second. The characters move at 12 poses per second in Planes and Ink, and at 24 in Photo.
+- **Movement:** the camera is handheld, at 24 frames per second. The characters move at 12 poses per second in Planes and Ink, and at 24 in Slop.
 - **Eating:** the hand rests, the fork goes in once, up and down.
 - **Shot 8:** the hands let go, he eats and she drinks. He glances at the shirt, at about 0:56, and goes back to his plate.
 

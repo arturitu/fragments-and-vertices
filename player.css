@@ -1,7 +1,27 @@
-*{box-sizing:border-box}html,body{margin:0;height:100%;background:#0d0b0a;color:#efe3cb;font:15px/1.3 system-ui,sans-serif;overflow:hidden}
-main{height:100dvh;display:grid;place-items:center}#f{position:relative;height:min(100dvh,177.78vw);aspect-ratio:9/16;background:#000}canvas{width:100%;height:100%;display:block;cursor:pointer}
-#c{position:absolute;inset:auto 0 0;padding:44px 14px max(12px,env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center;background:linear-gradient(transparent,#000b);transition:opacity .25s}.idle #c{opacity:0}#c:focus-within{opacity:1}
-button{font:inherit;color:inherit;background:none;border:0;width:44px;height:44px;cursor:pointer;display:grid;place-items:center;border-radius:6px}button svg{width:22px;height:22px;fill:currentColor}button:focus-visible,input:focus-visible{outline:2px solid #dba63e;outline-offset:2px}
-input{flex:1;min-width:0;height:44px;accent-color:#dba63e;margin:0}#t{font-variant-numeric:tabular-nums;min-width:36px;text-align:right}#m{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px}#m:empty{display:none}
-#g{position:absolute;inset:0;margin:auto;width:88px;height:88px;border-radius:50%;background:#0d0b0acc}#g svg{width:38px;height:38px}#g[hidden]{display:none}
-nav{position:absolute;inset:0 0 auto;padding:max(10px,env(safe-area-inset-top)) 10px 30px;display:flex;justify-content:center;gap:4px;background:linear-gradient(#000a,transparent);transition:opacity .25s}.idle nav{opacity:0}nav:focus-within{opacity:1}nav a{color:inherit;text-decoration:none;min-height:44px;padding:0 14px;display:grid;place-items:center;opacity:.75;border-bottom:2px solid transparent}nav a[aria-current]{opacity:1;border-color:#dba63e}nav a:hover{opacity:1}nav a:focus-visible{outline:2px solid #dba63e;outline-offset:-2px}
+@font-face{font-family:Goudy;src:url(./fonts/GoudyBookletter1911.ttf);font-display:block}
+*{box-sizing:border-box}
+:root{--ink:#f4f0e6;--side:clamp(20px,4vw,64px);--rest:262px;
+  /* as wide as three abreast allow, and never so tall that the controls leave the window */
+  --w:min(calc((100vw - 2*var(--side))/3),calc((100dvh - var(--rest))*9/16))}
+html,body{margin:0;min-height:100%;background:#000;color:var(--ink);font:18px/1.3 Goudy,Georgia,serif}
+body{min-height:100dvh;display:grid;grid-template-rows:auto 1fr auto}
+header{text-align:center;padding:28px 20px 22px}
+h1{font-size:clamp(27px,2.8vw,38px);line-height:1.2;font-weight:400;margin:0}header p{font-size:clamp(17px,1.5vw,21px);line-height:1.3;margin:5px 0 0}
+header .by{position:absolute;top:22px;right:var(--side);margin:0;font-size:15px;color:#a09a8b}.by a{color:inherit;text-decoration:none;padding:8px 0}.by a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+main{display:flex;justify-content:center;align-items:center;padding:0 var(--side)}
+figure{margin:0;width:var(--w);flex:none}
+.pic{position:relative;cursor:pointer}canvas{width:100%;aspect-ratio:9/16;height:auto;display:block;background:#0b0a09}
+.note{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:16px}
+figcaption{text-align:center;padding-top:10px;font-size:clamp(24px,2.1vw,30px);line-height:1.2}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}button:disabled{opacity:.4;cursor:default}
+button svg{width:22px;height:22px;fill:currentColor;display:block}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+footer{width:min(calc(100vw - 2*var(--side)),calc(3*var(--w)));margin:0 auto;padding:8px 0 max(16px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:6px}
+footer button{width:48px;height:48px;display:grid;place-items:center;flex:none}#p svg{width:30px;height:30px}
+#s{flex:1;min-width:0;height:44px;margin:0 6px;accent-color:var(--ink)}#t{min-width:42px;text-align:right;font-variant-numeric:tabular-nums}
+/* no room beside the title: the credit goes above it */
+@media (max-width:1080px){:root{--rest:292px}header .by{position:static;margin:-8px 0 14px}}
+/* narrow windows: one at a time, the next one showing at the edge */
+@media (max-width:700px){:root{--side:20px;--w:min(78vw,calc((100dvh - var(--rest))*9/16))}
+  main{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 calc((100vw - var(--w))/2);scrollbar-width:none}figure{scroll-snap-align:center}
+  header{padding:20px 16px 16px}footer{width:calc(100vw - 2*var(--side))}}
